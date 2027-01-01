@@ -39,6 +39,14 @@ with sync_playwright() as pw:
     a.wait_for_timeout(450); a.screenshot(path=UD/'app-lodret.png'); lod=[a.evaluate(f'kode({i})') for i in range(3)]
     a.evaluate("s.t='En meget lang overskrift med <b>kode</b> & \"citat\", som skal fylde flere linjer på en telefon';s.d='Også forklaringen er lang og skal deles over flere linjer på de smalle skærme, så højden bliver prøvet af.';s.kilde='Kilde: En ret lang kilde, der fylder';s.b.c='Foto: Fornavn Mellemnavn Efternavn';s.e.c='Foto: En Helt Anden Fotograf';s.e.l='<img src=x onerror=alert(1)>';s.lod=false;alt()")
     lang=[a.evaluate(f'kode({i})') for i in range(3)]; ok('tekst bliver escapet',a.locator('#paper img').count()==2)
+    # Ringen om håndtaget
+    sk=lambda f:f.evaluate("getComputedStyle(document.querySelector('.hd svg')).boxShadow"); q=side(); q.goto((R/'index.html').as_uri()); q.click('#eks'); z=q.locator('#paper .bx').bounding_box(); start=sk(q); ok('ingen orange fra start','245, 139, 27' not in start and 'rgb(35, 31, 32) 0px 0px 0px 2px' in start,start)
+    q.mouse.click(z['x']+200,z['y']+200); ok('ingen orange efter klik',sk(q)==start); q.keyboard.press('ArrowRight'); ok('tastatur får markering','245, 139, 27' in sk(q)); q.mouse.click(z['x']+300,z['y']+200); ok('markeringen forsvinder ved klik',sk(q)==start)
+    q.focus('[data-s=kredit]'); q.evaluate("document.querySelector('#paper .hd').focus()"); ok('fokus fra tastatur får markering','245, 139, 27' in sk(q)); q.evaluate('document.activeElement.blur()')
+    q.select_option('[data-s=hr]','#f58b1b'); ok('orange kan vælges','rgb(245, 139, 27) 0px 0px 0px 4px' in sk(q)); q.locator('#paper .bx').screenshot(path=UD/'ring.png'); q.select_option('[data-s=hr]',''); q.locator('#paper .bx').screenshot(path=UD/'kant.png')
+    q.select_option('[data-s=hr]','egen'); q.fill('[data-s=he]','#00aa11'); ok('egen farve','rgb(0, 170, 17)' in sk(q)); k0=q.evaluate('kode(0)'); q.evaluate(f"s.b.u='{M}foer.jpg';s.e.u='{M}efter.jpg'"); k1=q.evaluate('kode(1)')
+    v=side(); v.goto(M+'vaert'); v.evaluate("k=>document.body.innerHTML=k.join('')",[k0,k1]); v.wait_for_timeout(400); ok('ringen er med i koderne',all('rgb(0, 170, 17)' in sk(f) for f in v.frames[1:])); v.context.close()
+    ok('ringfarve renses',q.evaluate("tjek({b:{},e:{},hr:'red;x',he:'url(x)'})").items()>={'hr':'','he':'#f58b1b'}.items() and not q.evaluate("feHtml({...opsaet(),hr:'#fff;x:y'},false).includes('--r:')")); q.context.close()
     plads={}
     for mp,cp in(('top','under'),('top','paa'),('midt','ved'),('midt','paa'),('bund','paa')):
         a.evaluate("([m,c])=>{eksempel();Object.assign(s,{mp:m,cp:c});s.b.c='Foto: Karen Eksempel';s.e.c='Foto: Bo Opdigtet';alt()}",[mp,cp]); plads[mp+'-'+cp]=[a.evaluate(f'kode({i})') for i in(0,2)]

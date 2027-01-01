@@ -32,6 +32,9 @@ Det seneste arbejde bliver gemt i browseren på den computer, du bruger. "Ny sky
 ## Mærkater og fotokredit
 I den vandrette visning kan du vælge mærkaternes plads. I den lodrette står førbilledets mærkat øverst i midten og efterbilledets nederst i midten. Fotokreditten står som standard nederst på billedet i den vandrette visning og ved siden af mærkaten i den lodrette. Fotokredit på billedet bliver skjult sammen med billedet, når skyderen trækkes helt til den ene side. Vælg "Under billedet", hvis begge fotografer altid skal kunne ses.
 
+## Håndtaget
+Håndtaget har fra start en tynd sort kant. Under "Ring om håndtaget" kan du vælge en farvet ring. Læsere, der styrer med tastaturet, får altid en tydelig markering om håndtaget.
+
 ## Embed-koder
 | Type | Brug |
 |---|---|

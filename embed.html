@@ -5,7 +5,7 @@
 'use strict';
 /* KERNE BEGYND. Samme kode i index.html og embed.html. Ret begge steder */
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-/* o: t overskrift, d forklaring, b og e billeder {u adresse, l mærkat, c fotokredit, a alternativ tekst, w og h billedets mål, z zoom, x og y udsnit fra 0 til 1}, w og h format, lod lodret, p startposition, ml mærkater, mc fotokredit, g glidende, kilde, kredit, bg, mp mærkatens plads (top, midt, bund), cp fotokreditens plads (under, paa, ved) */
+/* o: t overskrift, d forklaring, b og e billeder {u adresse, l mærkat, c fotokredit, a alternativ tekst, w og h billedets mål, z zoom, x og y udsnit fra 0 til 1}, w og h format, lod lodret, p startposition, ml mærkater, mc fotokredit, g glidende, kilde, kredit, bg, mp mærkatens plads (top, midt, bund), cp fotokreditens plads (under, paa, ved), hr farven på ringen om håndtaget eller tom */
 const TRIN=[[100,'Før'],[75,'Mest før'],[50,'Halvt'],[25,'Mest efter'],[0,'Efter']];
 const CSS=`.fe{position:relative;width:100%;font:14px/1.4 Helvetica,Arial,sans-serif;color:#231f20;text-align:left;overflow:hidden}.fe *{box-sizing:border-box}
 .fe .ov{padding:14px 14px 12px}.fe h2{font:700 22px/1.2 Helvetica,Arial,sans-serif;letter-spacing:-.3px;margin:0;overflow-wrap:anywhere}.fe .ov p{margin:0;font-size:15px;overflow-wrap:anywhere}.fe h2+p{margin-top:5px!important}
@@ -15,7 +15,7 @@ const CSS=`.fe{position:relative;width:100%;font:14px/1.4 Helvetica,Arial,sans-s
 .fe .mk{position:absolute;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;max-width:calc(50% - 16px)}.fe .mk.op{top:10px}.fe .mk.ne{bottom:10px}.fe .f .mk{left:10px}.fe .e .mk{right:10px;justify-content:flex-end;text-align:right}.fe .mi .mk{width:50%;max-width:none;padding:0 14px;justify-content:center;text-align:center}.fe .mi .f .mk{left:0}.fe .mi .e .mk{right:0}.fe .lod .lag .mk{left:0;right:0;max-width:none;padding:0 14px;justify-content:center;text-align:center}
 .fe .mk b,.fe .mk i{display:block;padding:4px 9px;border-radius:4px;background:#231f20d9;color:#fff;font:700 13px/1.3 Helvetica,Arial,sans-serif;overflow-wrap:anywhere;min-width:0}.fe .mk i{padding:3px 7px;font-size:11px;font-weight:400}
 .fe .hd{position:absolute;top:0;bottom:0;left:var(--p);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:pan-y;outline:0}.fe .hd:before{content:"";position:absolute;top:0;bottom:0;left:20px;width:4px;background:#fff;box-shadow:0 0 0 1px #231f2066,0 0 6px #231f2066}
-.fe .hd svg{position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #231f2066,0 1px 8px #231f2080}.fe .hd:focus-visible svg{box-shadow:0 0 0 4px #f58b1b,0 0 0 6px #231f20}
+.fe .hd svg{position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #231f20,0 1px 8px #231f2080}.fe .ri .hd svg{box-shadow:0 0 0 4px var(--r),0 0 0 6px #231f20}.fe .hd.tast svg{box-shadow:0 0 0 4px #f58b1b,0 0 0 6px #231f20,0 0 0 9px #fff}
 .fe .lod .hd{left:0;right:0;bottom:auto;top:var(--p);width:auto;height:44px;margin:-22px 0 0;cursor:ns-resize;touch-action:none}.fe .lod .hd:before{left:0;right:0;width:auto;top:20px;bottom:auto;height:4px}.fe .lod .hd svg{left:50%;margin-left:-22px;transform:rotate(90deg)}
 .fe .gl .lag{transition:clip-path .35s ease}.fe .gl .hd{transition:left .35s ease,top .35s ease}@media(prefers-reduced-motion:reduce){.fe .gl .lag,.fe .gl .hd{transition:none}}
 .fe .nd{padding:8px 14px 10px;font-size:11px;color:#5f5852;overflow-wrap:anywhere}.fe .nd p{margin:0}.fe .nd div{display:flex;justify-content:space-between;gap:2px 16px;flex-wrap:wrap}.fe .nd p+div{margin-top:3px}
@@ -27,7 +27,7 @@ function feUdsnit(q,w,h){let r=q.w&&q.h?q.w/q.h/(w/h):1,z=q.z||1,B=100*z*Math.ma
 const feStil=(q,w,h)=>{let[B,H,L,T]=feUdsnit(q,w,h).map(n=>+n.toFixed(3));return'width:'+B+'%;height:'+H+'%;left:'+L+'%;top:'+T+'%'};
 /* fri: udgaven uden scripts, hvor radioknapper vælger mellem fem faste trin */
 function feHtml(o,fri){
-let css=CSS,rad='',knap='',p=Math.max(0,Math.min(100,+o.p||0)),ord=o.lod?'oppe og nede':'venstre og højre';
+let ring=!fri&&/^#[0-9a-f]{6}$/i.test(o.hr||'')?o.hr:'',css=CSS,rad='',knap='',p=Math.max(0,Math.min(100,+o.p||0)),ord=o.lod?'oppe og nede':'venstre og højre';
 if(fri){let n=TRIN.reduce((a,t)=>Math.abs(t[0]-p)<Math.abs(a[0]-p)?t:a)[0];p=n;
 css+='.fe .bx{cursor:default}'+TRIN.map(([v],i)=>'#fe'+i+':checked~.bx{--p:'+v+'%!important}#fe'+i+':checked~.tr label[for=fe'+i+']{background:#231f20;color:#fff;border-color:#231f20}#fe'+i+':focus-visible~.tr label[for=fe'+i+']{outline:3px solid #f58b1b;outline-offset:1px}').join('');
 rad=TRIN.map(([v],i)=>'<input type="radio" name="fe" id="fe'+i+'"'+(v===n?' checked':'')+'>').join('');
@@ -39,11 +39,11 @@ let fk='';if(o.mc&&o.cp==='under'){let a=o.b.c,b=o.e.c;fk=a&&a===b?a:[a&&'Før: 
 let hd='<div class="hd"'+(fri?'':' role="slider" tabindex="0" aria-label="Flyt skyderen mellem før og efter" aria-orientation="'+(o.lod?'vertical':'horizontal')+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p)+'" aria-valuetext="'+Math.round(p)+' procent før"')+'>'+(fri?'':'<svg viewBox="0 0 44 44" fill="none" stroke="#231f20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15L10 22L17 29M27 15L34 22L27 29"/></svg>')+'</div>';
 return'<style>'+css+'</style><div class="fe" style="background:'+(o.bg==='#ffffff'?'#ffffff':'#fcf9f4')+'">'+rad+
 (o.t||o.d?'<div class="ov">'+(o.t?'<h2>'+esc(o.t)+'</h2>':'')+(o.d?'<p>'+esc(o.d)+'</p>':'')+'</div>':'')+
-'<div class="bx'+(o.lod?' lod':o.mp==='midt'?' mi':'')+(fri&&o.g?' gl':'')+'" data-g="'+(o.g?1:0)+'" style="aspect-ratio:'+(+o.w)+'/'+(+o.h)+';--p:'+p+'%">'+lag('e',o.e)+lag('f',o.b)+hd+'</div>'+knap+
+'<div class="bx'+(o.lod?' lod':o.mp==='midt'?' mi':'')+(ring?' ri':'')+(fri&&o.g?' gl':'')+'" data-g="'+(o.g?1:0)+'" style="aspect-ratio:'+(+o.w)+'/'+(+o.h)+';--p:'+p+'%'+(ring?';--r:'+ring:'')+'">'+lag('e',o.e)+lag('f',o.b)+hd+'</div>'+knap+
 (fk||o.kilde||o.kredit?'<div class="nd">'+(fk?'<p>'+esc(fk)+'</p>':'')+(o.kilde||o.kredit?'<div><span>'+esc(o.kilde)+'</span><span>'+esc(o.kredit)+'</span></div>':'')+'</div>':'')+'</div>'}
 /* Bevægelsen. Lægges som tekst ind i embed-koden, så her må kun stå blokkommentarer, og alle linjer skal slutte med semikolon eller parentes */
 function feKoer(rod){
-var bx=rod.querySelector('.bx'),hd=bx.querySelector('.hd'),lod=bx.classList.contains('lod'),pos=parseFloat(bx.style.getPropertyValue('--p')),traek=null,skub=0,tryk=null;
+var bx=rod.querySelector('.bx'),hd=bx.querySelector('.hd'),lod=bx.classList.contains('lod'),pos=parseFloat(bx.style.getPropertyValue('--p')),traek=null,skub=0,tryk=null,peger=false;
 function saet(v,glid){
 pos=Math.max(0,Math.min(100,v));
 bx.classList.toggle('gl',!!glid&&bx.dataset.g==='1');
@@ -52,6 +52,10 @@ hd.setAttribute('aria-valuenow',Math.round(pos));
 hd.setAttribute('aria-valuetext',Math.round(pos)+' procent før');
 }
 function hvor(e){var r=bx.getBoundingClientRect();return lod?(e.clientY-r.top)/r.height*100:(e.clientX-r.left)/r.width*100;}
+/* Tastaturets markering vises kun for dem, der bruger tastaturet, og ikke når man trækker */
+bx.addEventListener('pointerdown',function(){peger=true;hd.classList.remove('tast');},true);
+hd.addEventListener('focus',function(){if(!peger)hd.classList.add('tast');});
+hd.addEventListener('blur',function(){peger=false;hd.classList.remove('tast');});
 bx.addEventListener('pointerdown',function(e){
 if(e.button||traek!==null||!e.isPrimary)return;
 var greb=hd.contains(e.target),finger=e.pointerType==='touch';
@@ -82,6 +86,7 @@ if(e.ctrlKey||e.metaKey||e.altKey)return;
 var n={ArrowLeft:pos-1,ArrowUp:pos-1,ArrowRight:pos+1,ArrowDown:pos+1,PageUp:pos-10,PageDown:pos+10,Home:0,End:100}[e.key];
 if(n===undefined)return;
 e.preventDefault();
+hd.classList.add('tast');
 saet(n,false);
 });
 bx.querySelectorAll('img').forEach(function(i){
@@ -97,7 +102,7 @@ function laes(h){
 let j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
 let t=(x,n)=>typeof x==='string'?x.slice(0,n):'',url=x=>{let u=new URL(x);if(u.protocol!=='https:'||u.username||u.password)throw 0;return u.href},tal=(x,a,b)=>{if(typeof x!=='number'||!(x>=a&&x<=b))throw 0;return x};
 let b=q=>({u:url(q.u),l:t(q.l,80),c:t(q.c,120),a:t(q.a,300),...(q.w===undefined?{}:{w:tal(q.w,1,30000),h:tal(q.h,1,30000),z:tal(q.z,1,5),x:tal(q.x,0,1),y:tal(q.y,0,1)})});
-return{t:t(j.t,120),d:t(j.d,300),b:b(j.b),e:b(j.e),w:tal(j.w,1,30000),h:tal(j.h,1,30000),lod:j.lod===true,p:tal(j.p,0,100),ml:j.ml===true,mc:j.mc===true,g:j.g===true,kilde:t(j.kilde,120),kredit:t(j.kredit,80),mp:['midt','bund'].includes(j.mp)?j.mp:'top',cp:['paa','ved'].includes(j.cp)?j.cp:'under',bg:j.bg==='#ffffff'?'#ffffff':'#fcf9f4'}}
+return{t:t(j.t,120),d:t(j.d,300),b:b(j.b),e:b(j.e),w:tal(j.w,1,30000),h:tal(j.h,1,30000),lod:j.lod===true,p:tal(j.p,0,100),ml:j.ml===true,mc:j.mc===true,g:j.g===true,kilde:t(j.kilde,120),kredit:t(j.kredit,80),mp:['midt','bund'].includes(j.mp)?j.mp:'top',cp:['paa','ved'].includes(j.cp)?j.cp:'under',hr:t(j.hr,7),bg:j.bg==='#ffffff'?'#ffffff':'#fcf9f4'}}
 function vis(){let ud=document.getElementById('ud');try{let o=laes(location.hash.slice(1));ud.innerHTML=feHtml(o,false);document.body.style.background=o.bg;if(o.t)document.title=o.t;feKoer(ud)}catch(e){ud.innerHTML='<p id="besked" role="alert">Før og efter-billedet kan ikke vises. Adressen er ikke komplet eller indeholder en fejl.</p>'}}
 addEventListener('hashchange',vis);vis();
 </script>
