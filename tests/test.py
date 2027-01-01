@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         a.locator('#paper').screenshot(path=UD/f'plads-{mp}-{cp}.png')
     a.evaluate("Object.assign(s,{lod:true,cp:'ved'});alt()"); plads['lodret-ved']=[a.evaluate(f'kode({i})') for i in(0,2)]; a.locator('#paper').screenshot(path=UD/'lodret-ved.png')
     for q in(25,80):
-        a.evaluate("v=>styr.saet(v,false)",q); m=a.evaluate("['.mk','.bx'].map(x=>document.querySelector('#paper .f '+x)||document.querySelector('#paper '+x)).map(e=>{let r=e.getBoundingClientRect();return[r.left+r.width/2,r.top,r.bottom,r.height]})"); streg=m[1][1]+m[1][3]*q/100; ok(f'lodret mærkat i midten over stregen ved {q}',abs(m[0][0]-m[1][0])<1 and abs(streg-m[0][2]-30)<1.5,m)
+        a.evaluate("v=>styr.saet(v,false)",q); m=a.evaluate("['.f .mk','.e .mk','.bx'].map(x=>{let r=document.querySelector('#paper '+x).getBoundingClientRect();return[r.left+r.width/2,r.top,r.bottom]})"); ok(f'lodret: øverst på førbilledet, nederst på efterbilledet ved {q}',all(abs(v[0]-m[2][0])<1 for v in m) and abs(m[0][1]-m[2][1]-10)<1 and abs(m[2][2]-m[1][2]-10)<1,m)
     a.evaluate("s.lod=false;alt()")
     for k,n in(('b','foer.jpg'),('e','efter.jpg')): a.evaluate(f"s.{k}.u='{M+n}'")
     a.evaluate("Object.assign(s,{mp:'midt',cp:'ved'})"); plads['link']=[a.evaluate('kode(1)')]

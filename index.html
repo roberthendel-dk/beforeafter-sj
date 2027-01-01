@@ -55,7 +55,7 @@ article>footer{margin:14px auto 0;max-width:760px}#version{text-align:center;mar
 <script>
 'use strict';
 /* Versionsnummer, standardkredit og adressen på embed.html rettes her */
-const VERSION='0.6 (test)',KREDIT='Grafik: Robert Hendel',MAPPE='https://tools.roberthendel.dk/SJ/beforeafter/',FMAX=1600;
+const VERSION='0.7 (test)',KREDIT='Grafik: Robert Hendel',MAPPE='https://tools.roberthendel.dk/SJ/beforeafter/',FMAX=1600;
 const $=id=>document.getElementById(id);
 /* KERNE BEGYND. Samme kode i index.html og embed.html. Ret begge steder */
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -66,12 +66,12 @@ const CSS=`.fe{position:relative;width:100%;font:14px/1.4 Helvetica,Arial,sans-s
 .fe .bx{position:relative;width:100%;overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#dcd4c8}
 .fe .lag{position:absolute;inset:0}.fe .lag img{position:absolute;display:block;max-width:none;max-height:none;object-fit:cover;margin:0;pointer-events:none}
 .fe .f{clip-path:inset(0 calc(100% - var(--p)) 0 0)}.fe .e{clip-path:inset(0 0 0 var(--p))}.fe .lod .f{clip-path:inset(0 0 calc(100% - var(--p)) 0)}.fe .lod .e{clip-path:inset(var(--p) 0 0 0)}
-.fe .mk{position:absolute;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;max-width:calc(50% - 16px)}.fe .mk.op{top:10px}.fe .mk.ne{bottom:10px}.fe .f .mk{left:10px}.fe .e .mk{right:10px;justify-content:flex-end;text-align:right}.fe .mi .mk{width:50%;max-width:none;padding:0 14px;justify-content:center;text-align:center}.fe .mi .f .mk{left:0}.fe .mi .e .mk{right:0}.fe .lod .lag .mk{left:0;right:0;max-width:none;padding:0 14px;justify-content:center;text-align:center}.fe .lod .f .mk.op{top:auto;bottom:calc(100% - var(--p) + 30px)}
+.fe .mk{position:absolute;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;max-width:calc(50% - 16px)}.fe .mk.op{top:10px}.fe .mk.ne{bottom:10px}.fe .f .mk{left:10px}.fe .e .mk{right:10px;justify-content:flex-end;text-align:right}.fe .mi .mk{width:50%;max-width:none;padding:0 14px;justify-content:center;text-align:center}.fe .mi .f .mk{left:0}.fe .mi .e .mk{right:0}.fe .lod .lag .mk{left:0;right:0;max-width:none;padding:0 14px;justify-content:center;text-align:center}
 .fe .mk b,.fe .mk i{display:block;padding:4px 9px;border-radius:4px;background:#231f20d9;color:#fff;font:700 13px/1.3 Helvetica,Arial,sans-serif;overflow-wrap:anywhere;min-width:0}.fe .mk i{padding:3px 7px;font-size:11px;font-weight:400}
 .fe .hd{position:absolute;top:0;bottom:0;left:var(--p);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:pan-y;outline:0}.fe .hd:before{content:"";position:absolute;top:0;bottom:0;left:20px;width:4px;background:#fff;box-shadow:0 0 0 1px #231f2066,0 0 6px #231f2066}
 .fe .hd svg{position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #231f2066,0 1px 8px #231f2080}.fe .hd:focus-visible svg{box-shadow:0 0 0 4px #f58b1b,0 0 0 6px #231f20}
 .fe .lod .hd{left:0;right:0;bottom:auto;top:var(--p);width:auto;height:44px;margin:-22px 0 0;cursor:ns-resize;touch-action:none}.fe .lod .hd:before{left:0;right:0;width:auto;top:20px;bottom:auto;height:4px}.fe .lod .hd svg{left:50%;margin-left:-22px;transform:rotate(90deg)}
-.fe .gl .lag{transition:clip-path .35s ease}.fe .gl .hd{transition:left .35s ease,top .35s ease}.fe .gl .mk{transition:bottom .35s ease}@media(prefers-reduced-motion:reduce){.fe .gl .lag,.fe .gl .hd,.fe .gl .mk{transition:none}}
+.fe .gl .lag{transition:clip-path .35s ease}.fe .gl .hd{transition:left .35s ease,top .35s ease}@media(prefers-reduced-motion:reduce){.fe .gl .lag,.fe .gl .hd{transition:none}}
 .fe .nd{padding:8px 14px 10px;font-size:11px;color:#5f5852;overflow-wrap:anywhere}.fe .nd p{margin:0}.fe .nd div{display:flex;justify-content:space-between;gap:2px 16px;flex-wrap:wrap}.fe .nd p+div{margin-top:3px}
 .fe .fejl{position:absolute;left:0;right:0;top:0;padding:10px 14px;background:#231f20;color:#fff;font-size:13px}
 .fe>input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.fe .tr{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 14px 2px}.fe .tr label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:3px;border:1px solid #dcd4c8;border-radius:7px;background:#fff;font-size:12px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer}.fe .tr~.nd{padding-top:6px}
@@ -83,10 +83,10 @@ const feStil=(q,w,h)=>{let[B,H,L,T]=feUdsnit(q,w,h).map(n=>+n.toFixed(3));return
 function feHtml(o,fri){
 let css=CSS,rad='',knap='',p=Math.max(0,Math.min(100,+o.p||0)),ord=o.lod?'oppe og nede':'venstre og højre';
 if(fri){let n=TRIN.reduce((a,t)=>Math.abs(t[0]-p)<Math.abs(a[0]-p)?t:a)[0];p=n;
-css+='.fe .bx{cursor:default}.fe .lod .f .mk.op{bottom:calc(100% - var(--p) + 12px)}'+TRIN.map(([v],i)=>'#fe'+i+':checked~.bx{--p:'+v+'%!important}#fe'+i+':checked~.tr label[for=fe'+i+']{background:#231f20;color:#fff;border-color:#231f20}#fe'+i+':focus-visible~.tr label[for=fe'+i+']{outline:3px solid #f58b1b;outline-offset:1px}').join('');
+css+='.fe .bx{cursor:default}'+TRIN.map(([v],i)=>'#fe'+i+':checked~.bx{--p:'+v+'%!important}#fe'+i+':checked~.tr label[for=fe'+i+']{background:#231f20;color:#fff;border-color:#231f20}#fe'+i+':focus-visible~.tr label[for=fe'+i+']{outline:3px solid #f58b1b;outline-offset:1px}').join('');
 rad=TRIN.map(([v],i)=>'<input type="radio" name="fe" id="fe'+i+'"'+(v===n?' checked':'')+'>').join('');
 knap='<div class="tr">'+TRIN.map(([v,t],i)=>'<label for="fe'+i+'">'+t+'</label>').join('')+'</div>'}
-/* I den lodrette udgave står mærkaterne i midten, nederst i hver sin del. Førbilledets følger stregen, og kredit på billedet står altid ved mærkaten */
+/* I den lodrette udgave står førbilledets mærkat øverst i midten og efterbilledets nederst i midten, og kredit på billedet står altid ved mærkaten */
 let ved=o.cp==='ved'||o.cp==='paa'&&(o.lod||o.mp==='bund'),mærk=(k,q)=>{let l=o.ml&&q.l?'<b>'+esc(q.l)+'</b>':'',c=o.mc&&o.cp!=='under'&&q.c?'<i>'+esc(q.c)+'</i>':'',op=o.lod?k==='f':o.mp!=='bund',boks=(t,x)=>t?'<div class="mk '+(x?'op':'ne')+'">'+t+'</div>':'';return ved?boks(l+c,op):boks(l,op)+boks(c,false)};
 let lag=(k,q)=>'<div class="lag '+k+'"><img src="'+esc(q.u)+'" alt="'+esc(q.a||q.l||(k==='f'?'Før':'Efter'))+'" draggable="false" style="'+feStil(q,o.w,o.h)+'">'+mærk(k,q)+'</div>';
 let fk='';if(o.mc&&o.cp==='under'){let a=o.b.c,b=o.e.c;fk=a&&a===b?a:[a&&'Før: '+a,b&&'Efter: '+b].filter(Boolean).join(' · ')}
@@ -277,30 +277,29 @@ $('aabn').onclick=()=>$('projekt').click();
 $('projekt').onchange=async()=>{let f=$('projekt').files[0];$('projekt').value='';if(!f)return;skriv();try{let j=JSON.parse(await f.text());if(j.app!=='foerefter')throw 0;besked('');await hent(j.projekt)}catch{besked('Filen kan ikke åbnes. Vælg en projektfil, der er gemt fra Før og efter-værksted.')}};
 $('html').onclick=()=>{if(mangler())return;let h=side('<div style="max-width:'+(s.fuld?1000:bredde())+'px;margin:auto">'+feHtml(tilKode(),false)+'</div>','<script>('+kunTekst()+')(document)<\/script>',true).replace('overflow:hidden;','').replace('<style>','<title>'+esc(s.t||'Før og efter')+'</title><style>');hentFil(h,'text/html',filnavn()+'.html')};
 
-/* ---------- Tegner grafikken på et lærred til PNG og GIF. Browseren sætter siden op i bredden w, og lærredet tegner efter dens mål i K gange størrelsen.
-   udenF: uden førbilledets mærkat. kunF: kun førbilledets mærkat på gennemsigtig bund ---------- */
-async function maler({P,w:BR,K,o,streg,udenF,kunF}){o={...o,p:P};let m=$('maal'),b=await husk(s.b.u),e=await husk(s.e.u);if(!b.cors||!e.cors)throw Error('cors');
-m.innerHTML=feHtml({...o,b:{...o.b,u:'data:,'},e:{...o.e,u:'data:,'}},false);let fe=m.querySelector('.fe');fe.style.width=BR+'px';if(udenF)m.querySelectorAll('.f .mk').forEach(n=>n.remove());let R=fe.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),boks=n=>{let r=n.getBoundingClientRect();return[r.left-R.left,r.top-R.top,r.width,r.height]};
-c.width=Math.round(BR*K);c.height=Math.round(R.height*K);x.scale(K,K);if(!kunF){x.fillStyle=s.bg;x.fillRect(0,0,BR,R.height+1)}
+/* ---------- Tegner grafikken på et lærred til PNG og GIF. Browseren sætter siden op i bredden w, og lærredet tegner efter dens mål i K gange størrelsen ---------- */
+async function maler({P,w:BR,K,o,streg}){o={...o,p:P};let m=$('maal'),b=await husk(s.b.u),e=await husk(s.e.u);if(!b.cors||!e.cors)throw Error('cors');
+m.innerHTML=feHtml({...o,b:{...o.b,u:'data:,'},e:{...o.e,u:'data:,'}},false);let fe=m.querySelector('.fe');fe.style.width=BR+'px';let R=fe.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),boks=n=>{let r=n.getBoundingClientRect();return[r.left-R.left,r.top-R.top,r.width,r.height]};
+c.width=Math.round(BR*K);c.height=Math.round(R.height*K);x.scale(K,K);x.fillStyle=s.bg;x.fillRect(0,0,BR,R.height+1);
 let tekst=rod=>{let w=document.createTreeWalker(rod,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.parentElement.closest('style'))continue;let g=getComputedStyle(n.parentElement),linjer=[],r=document.createRange();for(let d of n.data.matchAll(/\S+/g)){for(let i=0;i<d[0].length;){/* Et meget langt ord kan være delt over flere linjer */
 let j=i+1;r.setStart(n,d.index+i);r.setEnd(n,d.index+j);let t=r.getBoundingClientRect().top;while(j<d[0].length){r.setStart(n,d.index+j);r.setEnd(n,d.index+j+1);if(Math.abs(r.getBoundingClientRect().top-t)>2)break;j++}
 r.setStart(n,d.index+i);r.setEnd(n,d.index+j);let q=r.getBoundingClientRect(),l=linjer.at(-1);if(l&&Math.abs(l.y-q.top)<2)l.t+=' '+d[0].slice(i,j);else linjer.push({t:d[0].slice(i,j),x:q.left,y:q.top,h:q.height});i=j}}
 x.font=g.fontWeight+' '+g.fontSize+' '+g.fontFamily;x.fillStyle=g.color;x.textBaseline='alphabetic';if('letterSpacing'in x)x.letterSpacing=g.letterSpacing==='normal'?'0px':g.letterSpacing;for(let l of linjer){let f=x.measureText('x');x.fillText(l.t,l.x-R.left,l.y-R.top+(l.h-f.fontBoundingBoxAscent-f.fontBoundingBoxDescent)/2+f.fontBoundingBoxAscent)}}};
 let[X,Y,B,H]=boks(m.querySelector('.bx')),del=P/100;
-for(let[k,i,cl]of[['e',e.i,'.e'],['b',b.i,'.f']]){if(kunF&&k==='e')continue;x.save();x.beginPath();let før=k==='b';o.lod?x.rect(X,før?Y:Y+H*del,B,før?H*del:H*(1-del)):x.rect(før?X:X+B*del,Y,før?B*del:B*(1-del),H);x.clip();let[w,h,l,t]=feUdsnit(s[k],o.w,o.h);if(!kunF)x.drawImage(i,X+B*l/100,Y+H*t/100,B*w/100,H*h/100);
+for(let[k,i,cl]of[['e',e.i,'.e'],['b',b.i,'.f']]){x.save();x.beginPath();let før=k==='b';o.lod?x.rect(X,før?Y:Y+H*del,B,før?H*del:H*(1-del)):x.rect(før?X:X+B*del,Y,før?B*del:B*(1-del),H);x.clip();let[w,h,l,t]=feUdsnit(s[k],o.w,o.h);x.drawImage(i,X+B*l/100,Y+H*t/100,B*w/100,H*h/100);
 m.querySelectorAll(cl+' .mk>*').forEach(n=>{x.fillStyle=getComputedStyle(n).backgroundColor;x.beginPath();let q=boks(n);x.roundRect?x.roundRect(...q,4):x.rect(...q);x.fill();tekst(n)});x.restore()}
 if(streg&&P>0&&P<100){x.fillStyle='#231f2066';o.lod?x.fillRect(X,Y+H*del-3,B,6):x.fillRect(X+B*del-3,Y,6,H);x.fillStyle='#fff';o.lod?x.fillRect(X,Y+H*del-2,B,4):x.fillRect(X+B*del-2,Y,4,H)}
-if(!kunF)m.querySelectorAll('.ov,.nd').forEach(tekst);m.innerHTML='';return{c,boks:[X,Y,B,H]}}
+m.querySelectorAll('.ov,.nd').forEach(tekst);m.innerHTML='';return{c,boks:[X,Y,B,H]}}
 async function png(){let{c}=await maler({P:styr?styr.pos():s.p,w:760,K:1600/760,o:opsaet(),streg:true});return new Promise((ok,nej)=>c.toBlob(b=>b?ok(b):nej(),'image/png'))}
 $('png').onclick=async()=>{if(mangler())return;try{hentFil(await png(),'image/png',filnavn()+'.png')}catch(f){besked(f?.message==='cors'?'PNG kan ikke gemmes, for serveren med billedet lader ikke appen læse det. Hent billedet ned, og vælg det som fil.':'PNG kunne ikke gemmes. Prøv igen.')}};
 
 /* ---------- GIF. Motoren kører i en worker, så siden ikke fryser. Den er skrevet til værktøjet og må kun bruge det, den får i d ----------
-   d: w, h, f og e (hele billedet med kun før og kun efter), lod, boks, skilt (førbilledets mærkat i den lodrette udgave), pos (stregens plads i hvert billede) og tid (hundrededele sekund) */
+   d: w, h, f og e (hele billedet med kun før og kun efter), lod, boks, pos (stregens plads i hvert billede) og tid (hundrededele sekund) */
 function gifMotor(d,frem){
-const{w,h,lod,boks:[X,Y,B,H],skilt}=d,N=w*h,LYS=254,MØRK=255;
+const{w,h,lod,boks:[X,Y,B,H]}=d,N=w*h,LYS=254,MØRK=255;
 /* Fælles palet til begge billeder: 254 farver fundet ved at dele farverummet, hvor der er mest variation, og to faste til stregen */
-const antal=new Float64Array(32768),sum=[0,1,2].map(()=>new Float64Array(32768)),tæl=(a,alfa)=>{for(let i=0;i<a.length;i+=4){if(alfa&&a[i+3]<128)continue;let k=a[i]>>3<<10|a[i+1]>>3<<5|a[i+2]>>3;antal[k]++;for(let c=0;c<3;c++)sum[c][k]+=a[i+c]}};
-tæl(d.f);tæl(d.e);if(skilt)tæl(skilt.px,true);
+const antal=new Float64Array(32768),sum=[0,1,2].map(()=>new Float64Array(32768)),tæl=a=>{for(let i=0;i<a.length;i+=4){let k=a[i]>>3<<10|a[i+1]>>3<<5|a[i+2]>>3;antal[k]++;for(let c=0;c<3;c++)sum[c][k]+=a[i+c]}};
+tæl(d.f);tæl(d.e);
 const kasse=L=>{let n=0,lav=[1e9,1e9,1e9],høj=[-1,-1,-1];for(let k of L){n+=antal[k];for(let c=0;c<3;c++){let v=k>>(10-5*c)&31;if(v<lav[c])lav[c]=v;if(v>høj[c])høj[c]=v}}let s=høj.map((v,c)=>(v-lav[c])*[1,1.2,.8][c]),a=s.indexOf(Math.max(...s));return{L,n,a,vægt:L.length<2?-1:Math.sqrt(n)*s[a]}};
 let alle=[];for(let k=0;k<32768;k++)if(antal[k])alle.push(k);let K=[kasse(alle)];
 while(K.length<254){let j=0;for(let i=1;i<K.length;i++)if(K[i].vægt>K[j].vægt)j=i;let q=K[j];if(q.vægt<=0)break;let sk=10-5*q.a;q.L.sort((a,b)=>(a>>sk&31)-(b>>sk&31));let n=0,i=0;while(i<q.L.length-1&&(n+=antal[q.L[i]])<q.n/2)i++;i=Math.max(1,Math.min(q.L.length-1,i));K.splice(j,1,kasse(q.L.slice(0,i)),kasse(q.L.slice(i)))}
@@ -311,7 +310,6 @@ const indeks=a=>{let ud=new Uint8Array(N),nu=new Float32Array(w*3+6),næste=new 
 for(let y=0;y<h;y++){let ret=y&1?-1:1;for(let n=0,x=ret>0?0:w-1;n<w;n++,x+=ret){let i=(y*w+x)*4,j=x*3+3,r=kl(a[i]+nu[j]+.5),g=kl(a[i+1]+nu[j+1]+.5),b=kl(a[i+2]+nu[j+2]+.5),p=nær(r,g,b);ud[y*w+x]=p;
 for(let c=0,v=[r,g,b];c<3;c++){let f=(v[c]-pal[p*3+c])*.8;if(f>24)f=24;else if(f<-24)f=-24;nu[j+c+3*ret]+=f*.4375;næste[j+c-3*ret]+=f*.1875;næste[j+c]+=f*.3125;næste[j+c+3*ret]+=f*.0625}}[nu,næste]=[næste,nu];næste.fill(0)}return ud};
 const F=indeks(d.f);frem(.15);const E=indeks(d.e);frem(.3);
-let S=null;if(skilt){S=new Int16Array(skilt.w*skilt.h);for(let i=0;i<S.length;i++)S[i]=skilt.px[i*4+3]<128?-1:nær(skilt.px[i*4],skilt.px[i*4+1],skilt.px[i*4+2])}
 /* Filen */
 let ud=new Uint8Array(1<<20),n=0,plads=m=>{if(n+m>ud.length){let b=new Uint8Array(Math.max(ud.length*2,n+m));b.set(ud);ud=b}},skriv=(...b)=>{plads(b.length);for(let x of b)ud[n++]=x},tal=x=>skriv(x&255,x>>8&255);
 skriv(...[...'GIF89a'].map(c=>c.charCodeAt(0)));tal(w);tal(h);skriv(0xF7,0,0);skriv(...pal);skriv(0x21,0xFF,11,...[...'NETSCAPE2.0'].map(c=>c.charCodeAt(0)),3,1,0,0,0);
@@ -322,10 +320,9 @@ kode(256);let p=a[0];for(let i=1;i<a.length;i++){let c=a[i],k=p<<8|c,v=bord[k];i
 kode(p);if(næste===1<<str&&str<12)str++;kode(257);if(bit)byte(ak&255);if(fyldt){ud[blok]=fyldt;skriv(0)}/* Er den sidste blok tom, er dens længde 0 allerede afslutningen */}
 const len=lod?H:B,sted=p=>Math.round(len*p/100);
 function billede(p,x0,y0,bw,bh){let a=new Uint8Array(bw*bh),L=sted(p),streg=p>0&&p<100;for(let y=0,o=0;y<bh;y++)for(let x=0;x<bw;x++,o++){let gx=x0+x,gy=y0+y,i=gy*w+gx,inde=gx>=X&&gx<X+B&&gy>=Y&&gy<Y+H,q=(lod?gy-Y:gx-X)-L;
-a[o]=!inde?F[i]:streg&&q>=-3&&q<=2?(q===-3||q===2?MØRK:LYS):q<0?F[i]:E[i]}
-if(S){let ty=Y+Math.min(L,H)-12-skilt.h;for(let y=0;y<skilt.h;y++){let gy=ty+y-y0;if(ty+y<Y||gy<0||gy>=bh)continue;for(let x=0;x<skilt.w;x++){let gx=skilt.x+x-x0,v=S[y*skilt.w+x];if(v>=0&&gx>=0&&gx<bw)a[gy*bw+gx]=v}}}return a}
+a[o]=!inde?F[i]:streg&&q>=-3&&q<=2?(q===-3||q===2?MØRK:LYS):q<0?F[i]:E[i]}return a}
 d.pos.forEach((p,i)=>{let r=[0,0,w,h];/* Efter det første billede gemmes kun striben, hvor noget ændrer sig */
-if(i){let a=sted(d.pos[i-1]),b=sted(p),fra=Math.max(0,Math.min(a,b)-3-(S?skilt.h+12:0)),til=Math.min(len,Math.max(a,b)+3);if(til<=fra)til=fra+1;r=lod?[X,Y+fra,B,til-fra]:[X+fra,Y,til-fra,H]}
+if(i){let a=sted(d.pos[i-1]),b=sted(p),fra=Math.max(0,Math.min(a,b)-3),til=Math.min(len,Math.max(a,b)+3);if(til<=fra)til=fra+1;r=lod?[X,Y+fra,B,til-fra]:[X+fra,Y,til-fra,H]}
 skriv(0x21,0xF9,4,4);tal(d.tid[i]);skriv(0,0,0x2C);r.forEach(tal);skriv(0);lzw(billede(p,...r));frem(.3+.7*(i+1)/d.pos.length)});
 skriv(0x3B);return ud.slice(0,n)}
 /* Stregens vej: førbillede, glid, efterbillede, glid tilbage. 18 billeder i sekundet */
@@ -336,9 +333,8 @@ const stopGif=()=>{clearTimeout(gifUr);gifNr++;arbejder?.terminate();arbejder=nu
 const ren=q=>({...q,t:'',d:'',kilde:'',kredit:''});
 /* Nøglen siger, om den viste GIF stadig passer til indstillingerne */
 const gifNøgle=()=>JSON.stringify({...opsaet(),p:0,g:0,fuld:0,gif:0,b:{...s.b,a:'',u:s.b.u.length+s.b.u.slice(-60)},e:{...s.e,a:'',u:s.e.u.length+s.e.u.slice(-60)}});
-async function gifData(){let[a,b]=maal(),W=Math.max(120,Math.min(bredde(),Math.round(a>=b?640:640*a/b))),o=s.gt?opsaet():ren(opsaet()),v={w:W,K:1,o},f=await maler({...v,P:100,udenF:o.lod}),e=await maler({...v,P:0}),px=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data,sk=null;
-if(o.lod){let t=await maler({...v,P:100,kunF:true}),q=px(t.c),x0=1e9,x1=-1,y0=1e9,y1=-1;for(let y=0;y<t.c.height;y++)for(let x=0;x<W;x++)if(q[(y*W+x)*4+3]>127){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=y}if(x1>=0){let w=x1-x0+1,h=y1-y0+1;sk={x:x0,w,h,px:t.c.getContext('2d').getImageData(x0,y0,w,h).data}}}
-return{w:W,h:f.c.height,f:px(f.c),e:px(e.c),lod:o.lod,boks:f.boks.map(Math.round),skilt:sk,...gifPlan(s.gs,s.gp)}}
+async function gifData(){let[a,b]=maal(),W=Math.max(120,Math.min(bredde(),Math.round(a>=b?640:640*a/b))),o=s.gt?opsaet():ren(opsaet()),v={w:W,K:1,o},f=await maler({...v,P:100}),e=await maler({...v,P:0}),px=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+return{w:W,h:f.c.height,f:px(f.c),e:px(e.c),lod:o.lod,boks:f.boks.map(Math.round),...gifPlan(s.gs,s.gp)}}
 function lavGif(){stopGif();let nr=gifNr;gemttekstGif('Laver GIF');gifUr=setTimeout(async()=>{try{let nø=gifNøgle(),d=await gifData();if(nr!==gifNr)return;
 let b=await new Promise((ok,nej)=>{let u=URL.createObjectURL(new Blob(['onmessage=e=>{let t=0;try{let r=('+gifMotor+')(e.data,p=>{let n=Math.round(p*100);if(n>=t+5){t=n;postMessage(n)}});postMessage(r,[r.buffer])}catch(f){postMessage(""+f)}}'],{type:'text/javascript'})),w=arbejder=new Worker(u);w.onmessage=e=>{if(nr!==gifNr)return;if(typeof e.data==='number')return gemttekstGif('Laver GIF: '+e.data+' procent');URL.revokeObjectURL(u);w.terminate();typeof e.data==='string'?nej(Error(e.data)):ok(e.data)};w.onerror=nej;w.postMessage(d,[d.f.buffer,d.e.buffer])});
 if(nr!==gifNr)return;arbejder=null;if(gif)URL.revokeObjectURL(gif.url);let blob=new Blob([b],{type:'image/gif'});gif={blob,url:URL.createObjectURL(blob),nø,w:d.w,h:d.h,sek:d.tid.reduce((a,b)=>a+b)/100};visGif()}
