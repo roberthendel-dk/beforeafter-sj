@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         else: r.fulfill(status=404)
     def side(w=1280,h=900,**k):
         c=b.new_context(viewport={'width':w,'height':h},**k); c.route(re.compile('^https:'),server); p=c.new_page(); p.on('pageerror',lambda e:ok('ingen JavaScript-fejl',False,str(e))); p.on('console',lambda m:m.type=='error' and not re.search('404|ERR_FAILED',m.text) and ok('ingen konsolfejl',False,m.text)); return p
-    a=side(); a.goto((R/'index.html').as_uri()); a.click('#eks'); a.wait_for_timeout(200); a.screenshot(path=UD/'app.png')
+    a=side(); a.goto((R/'index.html').as_uri()); a.click('#eks'); a.wait_for_timeout(200); ok('fotokredit nederst på billedet som standard',a.input_value('[data-s=cp]')=='paa' and a.locator('#paper .mk.ne i').count()==2); a.click('[data-r="1"]'); ok('lodret standard er ved siden af mærkaten',a.evaluate("document.querySelector('[data-s=cp]').selectedOptions[0].textContent")=='Ved siden af mærkaten' and a.locator('#paper .mk b+i').count()==2); a.click('[data-r="0"]'); ok('valget overlever et skift af retning',a.input_value('[data-s=cp]')=='paa'); a.screenshot(path=UD/'app.png')
     for k,n in(('b','foer.jpg'),('e','efter.jpg')): billeder[n]=base64.b64decode(a.evaluate(f's.{k}.u').split(',')[1]); (UD/n).write_bytes(billeder[n])
     data=[a.evaluate('kode(0)'),None,a.evaluate('kode(2)')]
     for k,n in(('b','foer.jpg'),('e','efter.jpg')):

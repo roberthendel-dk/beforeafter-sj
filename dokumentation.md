@@ -30,7 +30,7 @@ Det seneste arbejde bliver gemt i browseren på den computer, du bruger. "Ny sky
 - Nogle servere lader ikke appen læse billedet. Så virker det i embed-koden, men ikke i PNG og GIF.
 
 ## Mærkater og fotokredit
-I den vandrette visning kan du vælge mærkaternes plads. I den lodrette står de nederst i midten af hver del, og førbilledets mærkat følger stregen. Fotokredit på billedet bliver skjult sammen med billedet, når skyderen trækkes helt til den ene side. Vælg "Under billedet", hvis begge fotografer altid skal kunne ses.
+I den vandrette visning kan du vælge mærkaternes plads. I den lodrette står de nederst i midten af hver del, og førbilledets mærkat følger stregen. Fotokreditten står som standard nederst på billedet i den vandrette visning og ved siden af mærkaten i den lodrette. Fotokredit på billedet bliver skjult sammen med billedet, når skyderen trækkes helt til den ene side. Vælg "Under billedet", hvis begge fotografer altid skal kunne ses.
 
 ## Embed-koder
 | Type | Brug |

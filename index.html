@@ -37,7 +37,7 @@ article>footer{margin:14px auto 0;max-width:760px}#version{text-align:center;mar
 <div class="lab" id="fstart" role="group" aria-label="Startposition i procent">Startposition i procent<div class="pos"><input id="pr" type="range" min="0" max="100" aria-label="Startposition"><input id="pn" type="number" min="0" max="100" aria-label="Startposition i procent"></div><button id="nu" style="padding:6px 10px;font-size:12px">Brug nuværende position</button></div>
 <div class="fl"><label><input data-s="ml" type="checkbox"> Vis mærkater</label><label><input data-s="mc" type="checkbox"> Vis fotokredit</label><label data-int><input data-s="g" type="checkbox"> Glidende bevægelse ved klik</label><label data-int><input data-s="fuld" type="checkbox"> Tilpas bredden til skærmen</label></div>
 <label id="fmp">Mærkaternes plads<select data-s="mp"><option value="top">Øverst i hjørnerne</option><option value="midt">Øverst, midt i hver halvdel</option><option value="bund">Nederst i hjørnerne</option></select></label>
-<label id="fcp">Fotokreditens plads<select data-s="cp"><option value="under">Under billedet</option><option value="paa">Nederst på billedet</option><option value="ved">Ved siden af mærkaten</option></select></label>
+<label id="fcp">Fotokreditens plads<select data-s="cp"><option value="paa">Nederst på billedet</option><option value="under">Under billedet</option><option value="ved">Ved siden af mærkaten</option></select></label>
 <label>Format<select data-s="fmt"><option value="b">Som førbilledet</option><option value="3:2">3:2, liggende</option><option value="16:9">16:9, bred</option><option value="4:3">4:3, liggende</option><option value="1:1">Kvadrat</option><option value="4:5">4:5, stående</option></select></label>
 <hr>
 <label>Baggrund<select data-s="bg"><option value="#fcf9f4">Creme</option><option value="#ffffff">Hvid</option></select></label>
@@ -55,7 +55,7 @@ article>footer{margin:14px auto 0;max-width:760px}#version{text-align:center;mar
 <script>
 'use strict';
 /* Versionsnummer, standardkredit og adressen på embed.html rettes her */
-const VERSION='0.5 (test)',KREDIT='Grafik: Robert Hendel',MAPPE='https://tools.roberthendel.dk/SJ/beforeafter/',FMAX=1600;
+const VERSION='0.6 (test)',KREDIT='Grafik: Robert Hendel',MAPPE='https://tools.roberthendel.dk/SJ/beforeafter/',FMAX=1600;
 const $=id=>document.getElementById(id);
 /* KERNE BEGYND. Samme kode i index.html og embed.html. Ret begge steder */
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -147,7 +147,7 @@ return{pos:function(){return pos;},saet:saet};
 }
 /* KERNE SLUT */
 /* ---------- Tilstand. b og e: billeder med u adresse eller billeddata, w og h i pixel, z zoom, x og y udsnit. fmt: format ---------- */
-const tomt=()=>({u:'',l:'',c:'',a:'',w:0,h:0,z:1,x:.5,y:.5}),init=()=>({t:'',d:'',b:tomt(),e:tomt(),lod:false,p:50,ml:true,mc:true,mp:'top',cp:'under',g:true,fuld:true,fmt:'b',gif:false,gs:1,gp:.3,gt:false,bg:'#fcf9f4',kilde:'',kredit:KREDIT});
+const tomt=()=>({u:'',l:'',c:'',a:'',w:0,h:0,z:1,x:.5,y:.5}),init=()=>({t:'',d:'',b:tomt(),e:tomt(),lod:false,p:50,ml:true,mc:true,mp:'top',cp:'paa',g:true,fuld:true,fmt:'b',gif:false,gs:1,gp:.3,gt:false,bg:'#fcf9f4',kilde:'',kredit:KREDIT});
 let s=init(),styr=null,valgt=0,sidst='e',begge=false,gemttekst='';
 const klar=()=>!!(s.b.u&&s.e.u),maal=()=>s.fmt==='b'?[s.b.w||3,s.b.h||2]:s.fmt.split(':').map(Number),opsaet=()=>{let[w,h]=maal();return{...s,w,h}},synlig=q=>{let[w,h]=maal();return Math.round(q.w*100/feUdsnit(q,w,h)[0])};
 /* Indlæste billeder. cors er falsk, når serveren ikke lader appen læse billedet. Så virker det som link, men ikke i PNG */
@@ -183,7 +183,7 @@ $('kopi').onclick=async()=>{try{await navigator.clipboard.writeText($('code').va
 $('mobilvis').onclick=()=>{if(!klar())return besked('Vælg først et førbillede og et efterbillede.');$('mobilramme').innerHTML=kode(valgt===1&&!erLink()?0:valgt);$('mobil').showModal()};$('mobilluk').onclick=()=>$('mobil').close();$('mobil').onclose=()=>$('mobilramme').innerHTML='';
 
 /* ---------- Tegning ---------- */
-function tegn(hold){let før=hold===true&&styr?styr.pos():null,gamle=[...$('paper').querySelectorAll('img')];if(!klar())begge=false;$('begge').setAttribute('aria-pressed',begge);$('begge').disabled=!klar();$('flyt').hidden=!begge;$('klikhint').hidden=begge||s.gif;$('fmp').hidden=s.lod||!(s.ml||s.cp!=='under'&&s.mc);$('fcp').hidden=!s.mc;let G=s.gif;$('gifvalg').hidden=!G;$('fstart').hidden=G;document.querySelectorAll('[data-int]').forEach(e=>e.hidden=G);$('export').textContent=G?'Gem GIF':'Kopiér embed-kode';$('export').disabled=false;if(!G||begge||!klar())glemGif();$('fcp').querySelector('[value=paa]').hidden=s.lod;let P=$('paper'),te=$('test').getAttribute('aria-pressed')==='true';styr=null;$('byt').disabled=!(s.b.u||s.e.u);
+function tegn(hold){let før=hold===true&&styr?styr.pos():null,gamle=[...$('paper').querySelectorAll('img')];if(!klar())begge=false;$('begge').setAttribute('aria-pressed',begge);$('begge').disabled=!klar();$('flyt').hidden=!begge;$('klikhint').hidden=begge||s.gif;$('fmp').hidden=s.lod||!(s.ml||s.cp!=='under'&&s.mc);$('fcp').hidden=!s.mc;let G=s.gif;$('gifvalg').hidden=!G;$('fstart').hidden=G;document.querySelectorAll('[data-int]').forEach(e=>e.hidden=G);$('export').textContent=G?'Gem GIF':'Kopiér embed-kode';$('export').disabled=false;if(!G||begge||!klar())glemGif();$('fcp').querySelector('[value=paa]').textContent=s.lod?'Ved siden af mærkaten':'Nederst på billedet';$('fcp').querySelector('[value=paa]').hidden=s.lod&&s.cp==='ved';$('fcp').querySelector('[value=ved]').hidden=s.lod&&s.cp!=='ved';let P=$('paper'),te=$('test').getAttribute('aria-pressed')==='true';styr=null;$('byt').disabled=!(s.b.u||s.e.u);
 P.style.maxWidth=Math.min(760,s.fuld||!klar()?760:bredde())+'px';
 if(!klar())P.innerHTML='<div id="tom"><b>Vælg to billeder</b><br>Træk dem ind i felterne til venstre, eller se et eksempel.</div>';
 else if(G&&!begge&&gif){if(gif.nø===gifNøgle()){stopGif();visGif()}else lavGif()}
@@ -217,7 +217,7 @@ addEventListener('paste',e=>{let f=[...e.clipboardData.files].find(f=>f.type.sta
 /* ---------- Indstillinger ---------- */
 document.querySelectorAll('[data-s]').forEach(f=>f.oninput=()=>{s[f.dataset.s]=f.type==='checkbox'?f.checked:f.value;tegn(true)});
 document.querySelectorAll('[data-n]').forEach(f=>f.oninput=()=>{s[f.dataset.n]=+f.value;f.nextElementSibling.textContent=(+f.value).toLocaleString('da-DK');tegn(true)});
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{s.lod=b.dataset.r==='1';if(s.lod&&s.cp==='paa')s.cp='ved';alt()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{s.lod=b.dataset.r==='1';alt()});
 const start=v=>{s.p=Math.max(0,Math.min(100,Math.round(+v)||0));$('pr').value=s.p;tegn()};$('pr').oninput=()=>{start($('pr').value);$('pn').value=s.p};$('pn').oninput=()=>start($('pn').value);$('pn').onblur=()=>$('pn').value=s.p;
 $('nu').onclick=()=>{if(styr){start(styr.pos());$('pn').value=s.p}};
 $('byt').onclick=()=>{[s.b,s.e]=[s.e,s.b];alt()};$('test').onclick=()=>{$('test').setAttribute('aria-pressed',$('test').getAttribute('aria-pressed')!=='true');tegn()};
